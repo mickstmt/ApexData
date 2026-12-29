@@ -93,6 +93,14 @@ resuelto.
 
 ## Bitácora
 
+### 2026-12-29 — Aviso de seguridad de Supabase: RLS en las tablas nuevas
+- Security Advisor marcaba 10 errores: 7 tablas sin RLS y 3 con columnas sensibles expuestas.
+- Causa: las tablas creadas después de `enable_rls` (18/08) nacieron sin RLS.
+- Data API de Supabase apagada en el panel (la app entra por Prisma).
+- Migración `rls_tablas_nuevas` (6 tablas) y prueba `tests/rls-en-las-tablas.test.ts`. `_prisma_migrations` sigue fuera a propósito.
+- La prueba del calendario se salta con la temporada terminada (última carrera: 6/12; fallaba en CI).
+- Pendiente: los replays y las vueltas rápidas responden error 500.
+
 ### 2026-10-29 (81) — La guía de lo nuevo: cada módulo enseña, paso a paso, lo que se le añade ✅
 
 **Qué se pidió**: una guía como las de bienvenida de una web, que lleva a lo importante y se avanza con «Siguiente» hasta «Entendido», pero solo para lo nuevo. Tiene que salir la primera vez que cada usuario entra en un módulo después de un cambio, y servir para todas las funciones de aquí en adelante. El prompt para llevarla a otros proyectos se entregó en la conversación.

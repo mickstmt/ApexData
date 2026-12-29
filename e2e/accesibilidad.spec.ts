@@ -905,6 +905,15 @@ test.describe('calendario', () => {
     // la máquina cargada, hidratar pasa de los cinco segundos por defecto y
     // esta prueba fallaba por eso y no por lo que vigila.
     await expect(page.locator('[data-fecha]').first()).toBeVisible({ timeout: 30_000 });
+
+    // Con la temporada ya corrida no hay ninguna que señalar.
+    const fechas = await page
+      .locator('[data-fecha]')
+      .evaluateAll((tarjetas) => tarjetas.map((t) => t.getAttribute('data-fecha') ?? ''));
+    if (fechas.every((fecha) => Date.parse(fecha) < Date.now())) {
+      test.skip(true, 'La temporada en curso ya terminó');
+    }
+
     await expect(page.locator('[data-fecha].border-primary')).toHaveCount(1, {
       timeout: 30_000,
     });
